@@ -41,4 +41,5 @@ yarn-error.log*
 next-env.d.ts
 
 # Kontext runtime event history (graph remains shareable)
-.kontext/runs/
+.kontext/
+plan.md

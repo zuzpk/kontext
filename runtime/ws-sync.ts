@@ -5,7 +5,8 @@ import { RuntimePersistence } from "./persistence";
 
 export type CanvasSocketMessage =
   | { type: "graph.replace"; graph: GraphDocument; expectedRevision: number }
-  | { type: "node.position"; nodeId: string; position: { x: number; y: number }; expectedRevision: number };
+  | { type: "node.position"; nodeId: string; position: { x: number; y: number }; expectedRevision: number }
+  | { type: "graph.request" };
 
 export function attachCanvasSync(server: Server, persistence: RuntimePersistence) {
   const sockets = new Set<WebSocket>();
@@ -19,6 +20,7 @@ export function attachCanvasSync(server: Server, persistence: RuntimePersistence
     socket.on("message", async (raw) => {
       let message: CanvasSocketMessage; try { message = JSON.parse(raw.toString()) as CanvasSocketMessage; } catch { socket.send(JSON.stringify({ type: "graph.error", message: "Invalid canvas message." })); return; }
       const current = await persistence.graph();
+      if (message.type === "graph.request") { socket.send(JSON.stringify({ type: "graph.snapshot", graph: current })); return; }
       const candidate = message.type === "node.position"
         ? { ...current, nodes: current.nodes.map((node) => node.id === message.nodeId ? { ...node, position: message.position } : node) }
         : message.graph;

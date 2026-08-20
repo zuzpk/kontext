@@ -17,7 +17,8 @@ export class RuntimePersistence {
   async graph(): Promise<GraphDocument> {
     try {
       const parsed = JSON.parse(await readFile(this.graphPath, "utf8")) as Partial<GraphDocument>;
-      return { ...initialGraph, ...parsed, version: 1, revision: typeof parsed.revision === "number" ? parsed.revision : 0 };
+      const graph = { ...initialGraph, ...parsed, version: 1 as const, revision: typeof parsed.revision === "number" ? parsed.revision : 0 };
+      return { ...graph, nodes: graph.nodes.map((node) => node.id === "root" ? { ...node, type: "prompt", data: { ...node.data, label: "Prompt", mode: node.data.mode ?? "execute", objective: node.data.objective || "hello" } } : node) };
     } catch { return initialGraph; }
   }
 
@@ -41,6 +42,17 @@ export class RuntimePersistence {
     } catch { /* no runs directory exists yet */ }
   }
   async appendEvent(event: RuntimeEvent) { await mkdir(this.runsDirectory, { recursive: true }); await appendFile(path.join(this.runsDirectory, `${event.runId}.jsonl`), `${JSON.stringify(event)}\n`, "utf8"); }
+  async listRuns(): Promise<RunSummary[]> {
+    try {
+      const names = await readdir(this.runsDirectory);
+      const summaries = await Promise.all(names.filter((name) => name.endsWith(".meta.json")).map(async (name) => JSON.parse(await readFile(path.join(this.runsDirectory, name), "utf8")) as RunSummary));
+      return summaries.sort((left, right) => right.startedAt.localeCompare(left.startedAt));
+    } catch { return []; }
+  }
+  async run(runId: string): Promise<RunSummary | null> {
+    try { return JSON.parse(await readFile(path.join(this.runsDirectory, `${runId}.meta.json`), "utf8")) as RunSummary; }
+    catch { return null; }
+  }
   async readEvents(runId: string, after = 0): Promise<RuntimeEvent[]> {
     try { return (await readFile(path.join(this.runsDirectory, `${runId}.jsonl`), "utf8")).trim().split("\n").filter(Boolean).map((line) => JSON.parse(line) as RuntimeEvent).filter((event) => event.seq > after); }
     catch { return []; }

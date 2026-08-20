@@ -1,6 +1,8 @@
 export type HarnessEvent =
   | { type: "status"; status: "running" | "idle" }
   | { type: "text"; text: string }
+  | { type: "diagnostic"; message: string }
+  | { type: "error"; message: string }
   | { type: "completed"; reason: string };
 
 export type HarnessAdapter = {

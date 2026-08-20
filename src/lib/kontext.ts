@@ -2,7 +2,7 @@ import type { Edge, Node } from "@xyflow/react";
 
 export type RunMode = "plan" | "execute";
 export type Focus = "design" | "backend" | "component" | "library";
-export type NodeKind = "root" | "rule" | "skill" | "tool" | "raw-output";
+export type NodeKind = "root" | "assistant" | "rule" | "skill" | "tool" | "raw-output";
 export type NodeStatus = "idle" | "queued" | "active" | "consulted" | "done" | "error" | "muted";
 
 export type KontextNodeData = {
@@ -46,6 +46,9 @@ export type RunEventType =
   | "tool.error"
   | "runtime.status"
   | "runtime.output.delta"
+  | "runtime.diagnostic"
+  | "runtime.error"
+  | "assistant.response"
   | "run.completed"
   | "run.failed";
 
@@ -65,15 +68,15 @@ export const initialGraph: GraphDocument = {
   nodes: [
     {
       id: "root",
-      type: "kontext",
+      type: "prompt",
       position: { x: 120, y: 230 },
       data: {
         kind: "root",
-        label: "Ship the Phase 1 live loop",
+        label: "Prompt",
         status: "idle",
-        mode: "plan",
+        mode: "execute",
         focus: "component",
-        objective: "Build a small, real, observable live graph run for Kontext.",
+        objective: "hello",
       },
     },
     {

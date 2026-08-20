@@ -25,9 +25,10 @@ To use the supported DeepSeek Harness SDK JSON-RPC runtime, configure a valid DS
 
 ```bash
 KONTEXT_HARNESS=dsh \
-DSH_SDK_COMMAND=dsh-jsonrpc-agent \
-DSH_SDK_ARGS="/absolute/path/to/cordis.yml" \
-DSH_PROVIDER=deepseek-official \
+# Reuses the active DSH Web provider/model settings from ~/.dsh/settings.yaml
+KONTEXT_HARNESS=dsh \
+DSH_PROVIDER=zuzecho \
+DSH_MODEL=auto \
 DSH_MODEL=deepseek-v4-flash \
 DEEPSEEK_API_KEY=... \
 pnpm kontext:runtime
