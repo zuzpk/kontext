@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Kontext runtime event history (graph remains shareable)
+.kontext/runs/

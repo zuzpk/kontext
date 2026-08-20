@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kontext
 
-## Getting Started
+Kontext is a local-first live runtime context graph for coding harnesses.
 
-First, run the development server:
+## Phase 1
+
+The current implementation provides a persisted React Flow workspace (Root, Rule, and Skill context sources), a separate local companion runtime, revision-safe graph writes, append-only run logs, and reconnectable SSE event delivery.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm kontext:runtime
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3005`. The runtime listens at `http://127.0.0.1:4318`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Harness modes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The runtime uses the deterministic fake adapter by default, which makes the UI and persistence flow usable without credentials:
 
-## Learn More
+```bash
+pnpm kontext:runtime
+```
 
-To learn more about Next.js, take a look at the following resources:
+To use the supported DeepSeek Harness SDK JSON-RPC runtime, configure a valid DSH JSON-RPC carrier and Cordis configuration, then start Kontext with:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+KONTEXT_HARNESS=dsh \
+DSH_SDK_COMMAND=dsh-jsonrpc-agent \
+DSH_SDK_ARGS="/absolute/path/to/cordis.yml" \
+DSH_PROVIDER=deepseek-official \
+DSH_MODEL=deepseek-v4-flash \
+DEEPSEEK_API_KEY=... \
+pnpm kontext:runtime
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`dsh-jsonrpc-agent` must be a JSON-RPC serving composition; stdout is reserved exclusively for newline-delimited JSON-RPC. The adapter validates the `initialize` handshake, sends `session/prompt`, waits for the durable `agent/inbox/spliced` receipt for that prompt, and completes only when that root session returns to `idle`.
 
-## Deploy on Vercel
+The supported SDK protocol has no per-turn cancellation or mid-generation injection. In Phase 1, pause/steering is therefore only truthful between turns; injected context is queued for the next turn.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Storage
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `.kontext/local.graph.json` — shareable project graph
+- `.kontext/runs/<run-id>.jsonl` — append-only execution log
+- `.kontext/runs/<run-id>.meta.json` — run metadata, graph revision, adapter/session details
+
+## Verification
+
+```bash
+pnpm test:runtime
+pnpm lint
+pnpm build
+```

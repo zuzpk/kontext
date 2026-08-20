@@ -1,23 +1,33 @@
 {
-  "name": "kontext-next-rz0o7m",
+  "name": "kontext",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3005",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "kontext:runtime": "tsx runtime/main.ts --project . --port 4318",
+    "kontext:runtime:dev": "tsx watch runtime/main.ts --project . --port 4318",
+    "test:runtime": "tsx runtime/self-check.ts"
   },
   "dependencies": {
+    "@xyflow/react": "^12.11.3",
     "next": "16.3.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "zustand": "^5.0.15",
+    "ws": "^8.18.3"
   },
   "devDependencies": {
+    "sass": "^1.93.2",
+    "tsx": "^4.20.6",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.5.14",
+    "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
     "tailwindcss": "^4",

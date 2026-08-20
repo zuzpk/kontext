@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "revision": 575,
+  "updatedAt": "2026-08-20T08:05:13.159Z",
+  "nodes": [
+    {
+      "id": "root",
+      "type": "kontext",
+      "position": {
+        "x": -441.3573060441945,
+        "y": 414.61261192586835
+      },
+      "data": {
+        "kind": "root",
+        "label": "Ship the Phase 1 live loop",
+        "status": "done",
+        "mode": "plan",
+        "focus": "design",
+        "objective": "Build a small, real, observable live graph run for Kontext.",
+        "rawOutput": "07:19:39  Consulting Ship the Phase 1 live loop.\n07:19:39  Build a small, real, observable live graph run for Kontext.\n07:19:39  Ship the Phase 1 live loop added to the harness context.\n"
+      },
+      "measured": {
+        "width": 270,
+        "height": 168
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "rule-runtime",
+      "type": "kontext",
+      "position": {
+        "x": 238.11289993886277,
+        "y": -202.87364988791532
+      },
+      "data": {
+        "kind": "rule",
+        "label": "Runtime-first",
+        "status": "done",
+        "tag": "guardrail",
+        "body": "Do not compile a static prompt. Assemble context at each live step.",
+        "rawOutput": "07:19:39  Consulting Runtime-first.\n07:19:39  Do not compile a static prompt. Assemble context at each live step.\n07:19:39  Runtime-first added to the harness context.\n"
+      },
+      "measured": {
+        "width": 270,
+        "height": 168
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "skill-dsh",
+      "type": "kontext",
+      "position": {
+        "x": 317.85714285714295,
+        "y": 120
+      },
+      "data": {
+        "kind": "skill",
+        "label": "DeepSeek Harness",
+        "status": "done",
+        "skill": "SDK runtime integration",
+        "body": "Preserve structured runtime events as the source of truth for the session.",
+        "rawOutput": "07:19:39  Consulting DeepSeek Harness.\n07:19:39  Preserve structured runtime events as the source of truth for the session.\n07:19:39  DeepSeek Harness added to the harness context.\n"
+      },
+      "measured": {
+        "width": 270,
+        "height": 168
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "root-runtime",
+      "source": "root",
+      "target": "rule-runtime",
+      "selected": false
+    },
+    {
+      "id": "root-dsh",
+      "source": "root",
+      "target": "skill-dsh",
+      "selected": false
+    }
+  ]
+}
